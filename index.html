@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>发送 iMessage 给我</title>
+<style>
+  body{font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; padding:20px; color:#111;}
+  .card{max-width:640px;margin:30px auto;padding:22px;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,.08);}
+  h1{font-size:20px;margin:0 0 12px;}
+  .btn{display:block;width:100%;padding:14px 12px;border-radius:10px;text-align:center;text-decoration:none;font-weight:600;margin:10px 0;}
+  .btn-primary{background:#0a84ff;color:#fff;}
+  .btn-plain{background:#f2f2f7;color:#111;}
+  p.small{font-size:13px;color:#666;margin-top:8px;}
+  .note{background:#fff8e6;padding:10px;border-radius:8px;margin-top:10px;font-size:13px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>发 iMessage 给：vavami0303@hotmail.com</h1>
+  <p>如果你的手机支持，点击下面按钮将尝试在系统信息（Messages）中打开并把邮箱填好。</p>
+
+  <!-- iMessage 链接 -->
+  <a id="imsgLink" class="btn btn-primary" href="imessage://vavami0303@hotmail.com">尝试通过 iMessage 打开</a>
+
+  <!-- Safari 备用 -->
+  <a id="openSafari" class="btn btn-plain" href="imessage://vavami0303@hotmail.com" target="_blank" rel="noopener">在浏览器（Safari）中打开</a>
+
+  <div style="display:flex;gap:8px;margin-top:10px;">
+    <button id="copyBtn" class="btn" style="flex:1;background:#34c759;color:#fff;border-radius:10px">复制邮箱</button>
+    <button id="showTips" class="btn" style="flex:1;background:#ffcc00;color:#111;border-radius:10px">扫码或手动操作指导</button>
+  </div>
+
+  <div id="tips" class="note" style="display:none">
+    <strong>操作提示：</strong>
+    <ol style="padding-left:18px;margin:6px 0;">
+      <li>若你在微信内打开：点击右上角「⋯」→ 选择「在浏览器中打开」或「在 Safari 中打开」，然后点击“尝试通过 iMessage 打开”按钮。</li>
+      <li>若点击无反应：长按复制按钮把邮箱粘贴到信息 App 的收件人栏。</li>
+      <li>要让扫码即跳转：请用 iPhone 系统相机直接扫描二维码。</li>
+    </ol>
+  </div>
+
+  <p class="small">兼容性说明：部分微信版本或 iOS 可能会阻止直接唤起 `imessage:`。本页提供了手动替代方案。</p>
+</div>
+
+<script>
+const email = "vavami0303@hotmail.com";
+document.getElementById('copyBtn').addEventListener('click', async ()=>{
+  try{
+    await navigator.clipboard.writeText(email);
+    alert('已复制: ' + email + '\\n请到信息应用粘贴并发送。');
+  }catch(e){
+    prompt('请手动复制邮箱：', email);
+  }
+});
+document.getElementById('showTips').addEventListener('click', ()=>{
+  document.getElementById('tips').style.display = 'block';
+});
+
+// 检测微信内置浏览器，提示用户在 Safari 打开
+(function(){
+  const ua = navigator.userAgent || '';
+  if(/MicroMessenger/i.test(ua)){
+    const tip = document.createElement('div');
+    tip.className='note';
+    tip.style.marginTop='12px';
+    tip.textContent = '提示：你正在微信内置浏览器打开，为了直接跳转到 iMessage，请选择「在浏览器中打开」或「在 Safari 中打开」。';
+    document.querySelector('.card').appendChild(tip);
+  }
+})();
+</script>
+</body>
+</html>
